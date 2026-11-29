@@ -1,4 +1,4 @@
-# DiscVejr 3.0
+# DiscVejr 3.1
 
 Selvstændig Android-app med **startskærmswidget** og **live discgolf-caddie** til Esbjerg-området og resten af Danmark.
 
@@ -11,7 +11,7 @@ Selvstændig Android-app med **startskærmswidget** og **live discgolf-caddie** 
 3. Pak ZIP-arkivet ud på mobilen og åbn `app-debug.apk`.
 4. Åbn DiscVejr, vælg **Opdater vejret nu**, og placer widgetten (4 × 3) på startskærmen.
 
-## Funktioner i 3.0
+## Funktioner i 3.1
 
 - **Vejr (før runden):** Vind i **m/s** (med km/t-skift), lokale bane-presets (*Kvaglund, Nørreskoven, Bramming, Næsbjerg, Min GPS*), banetype (*Åben / Blandet / Skov*), bedste 2-timers spillevindue ud af de næste 12 timer, vådt underlag via sidste 12 timers nedbør og nedtælling til sidste spilbare lys (borgerligt tusmørke).
 - **På banen (live caddie):** Live-kompas (*Peg mod kurven -> Lås*), 1-tryks skift mellem **Baghånd (RHBH)** og **Forhånd (RHFH)** med sidevinds- og putt-råd samt top 3 live disc-anbefalinger fra din egen taske.
