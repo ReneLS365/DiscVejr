@@ -56,16 +56,19 @@ public final class WidgetRenderer {
         if (cached != null) {
             try {
                 WeatherData d = WeatherData.fromJson(cached);
+                if (d.cacheVersion != ForecastRequest.CACHE_VERSION) {
+                    throw new IllegalStateException("Gammel cache");
+                }
                 WeatherLogic.Assessment a = WeatherLogic.assess(d, courseType);
                 double effWind = CoursePreset.effectiveWindKmh(d.wind, courseType);
-                double effGust = CoursePreset.effectiveWindKmh(d.gust, courseType);
+                double effGust = CoursePreset.effectiveGustKmh(d.gust, courseType);
                 WindAnalysis.Result w = WindAnalysis.analyze(d.windDirection, effWind, heading, style);
 
                 long age = Math.max(0, System.currentTimeMillis() - d.fetchedAt);
                 boolean stale = age > 2L * 3600000;
                 ui.setTextViewText(R.id.rating, stale ? "ÆLDRE PROGNOSE" : a.label);
                 ui.setTextColor(R.id.rating, stale ? AMBER : a.score >= 78 ? GREEN : a.score >= 53 ? AMBER : RED);
-                ui.setTextViewText(R.id.tip, a.tip + " · " + a.score + "/100");
+                ui.setTextViewText(R.id.tip, a.tip + " · " + a.score + "/100 · 10 m model");
                 ui.setTextViewText(R.id.temp, String.format(DA, "%.0f°", d.temperature));
                 ui.setTextViewText(R.id.feels, String.format(DA, "Føles som %.0f°", d.apparent));
                 ui.setTextViewText(R.id.wind, CoursePreset.formatWind(effWind, useMs));
@@ -75,7 +78,7 @@ public final class WidgetRenderer {
                         "Fra " + WindAnalysis.direction(d.windDirection) + "  →  mod "
                                 + WindAnalysis.direction(d.windDirection + 180));
                 ui.setTextViewText(R.id.throw_summary,
-                        style.shortCode + " mod " + WindAnalysis.direction(heading) + ": " + w.label);
+                        style.shortCode + " mod " + WindAnalysis.direction(heading) + ": " + w.label + " (skøn)");
                 ui.setImageViewBitmap(R.id.wind_compass, CompassArt.bitmap(d.windDirection, heading, 180));
                 ui.setContentDescription(R.id.wind_compass, "Gul pil: vind fra "
                         + WindAnalysis.direction(d.windDirection) + ". Grøn pil: kast mod "

@@ -121,6 +121,33 @@ public final class WeatherLogicTest {
         int packed = DiscBag.packForWeather(bag, sample, CoursePreset.CourseType.OPEN, System.currentTimeMillis());
         check(packed >= 12 && packed <= 18, "Smart pack picks balanced ~16-disc bag, got " + packed);
 
+        // 7. Explicit DMI/ECMWF model, m/s API units and per-location caching
+        String dkUrl = ForecastRequest.url(55.49202, 8.49351);
+        check(dkUrl.contains("wind_speed_unit=ms"), "Wind API explicitly requests m/s");
+        check(dkUrl.contains("models=dmi_seamless"), "DMI seamless in Denmark");
+        check(dkUrl.contains("wind_speed_10m,wind_direction_10m,wind_gusts_10m"),
+                "Mean wind, direction and gusts in same request");
+        check(dkUrl.contains("wind_direction_10m,temperature_2m"),
+                "Hourly direction requested");
+        check(ForecastRequest.url(48.85, 2.35).contains("models=best_match"),
+                "Outside Denmark uses global best_match");
+        approx(ForecastRequest.toLegacyKmh(10.0), 36.0, 0.00001,
+                "API 10 m/s becomes 36 km/h only once inside legacy scoring");
+        check(!ForecastRequest.fresh(1000L, 1000L + 20L * 60L * 1000L),
+                "Cache expires at 20 minutes");
+        check(ForecastRequest.fresh(1000L, 1000L + 19L * 60L * 1000L),
+                "Cache hits before 20 minutes");
+        check(!ForecastRequest.cacheKey(55.49, 8.49)
+                .equals(ForecastRequest.cacheKey(55.49, 8.69)),
+                "Different locations never share cache");
+        approx(CoursePreset.effectiveWindKmh(36, CoursePreset.CourseType.WOODED),
+                20.88, 0.01, "Shelter affects modeled mean wind");
+        approx(CoursePreset.effectiveGustKmh(36, CoursePreset.CourseType.WOODED),
+                28.8, 0.01, "Shelter preserves stronger gust exposure");
+        check(CoursePreset.effectiveGustKmh(36, CoursePreset.CourseType.WOODED)
+                > CoursePreset.effectiveWindKmh(36, CoursePreset.CourseType.WOODED),
+                "Gusts must not be damped as strongly as average wind");
+
         System.out.println(checks + " checks OK; discs=" + bag.size() + "; packed=" + packed);
     }
 }

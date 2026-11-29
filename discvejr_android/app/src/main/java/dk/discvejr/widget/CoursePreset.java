@@ -7,16 +7,18 @@ public final class CoursePreset {
     private static final Locale DA = Locale.forLanguageTag("da-DK");
 
     public enum CourseType {
-        OPEN("Åben", 1.00),
-        MIXED("Blandet", 0.80),
-        WOODED("Skov", 0.58);
+        OPEN("Åben", 1.00, 1.00),
+        MIXED("Blandet", 0.80, 0.92),
+        WOODED("Skov", 0.58, 0.80);
 
         public final String label;
         public final double windFactor;
+        public final double gustFactor;
 
-        CourseType(String label, double windFactor) {
+        CourseType(String label, double windFactor, double gustFactor) {
             this.label = label;
             this.windFactor = windFactor;
+            this.gustFactor = gustFactor;
         }
 
         public static CourseType fromName(String name) {
@@ -74,6 +76,11 @@ public final class CoursePreset {
 
     public static double effectiveWindKmh(double kmh, CourseType type) {
         return kmh * (type == null ? 1.0 : type.windFactor);
+    }
+
+    /** Heuristics only. Sheltered courses reduce mean wind more than gusts. */
+    public static double effectiveGustKmh(double kmh, CourseType type) {
+        return kmh * (type == null ? 1.0 : type.gustFactor);
     }
 
     public static String formatWind(double kmh, boolean useMs) {

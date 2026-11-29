@@ -103,7 +103,7 @@ public final class WeatherLogic {
 
     public static Assessment assess(WeatherData d, CoursePreset.CourseType courseType) {
         double effWind = CoursePreset.effectiveWindKmh(d.wind, courseType);
-        double effGust = CoursePreset.effectiveWindKmh(d.gust, courseType);
+        double effGust = CoursePreset.effectiveGustKmh(d.gust, courseType);
         Assessment base = assess(effWind, effGust, d.rainMax3h, d.temperature, d.weatherCode, d.dark);
         int grip = d.rainfallNext3h >= 2 ? 10 : (d.rainfallNext3h >= 0.5 || d.pastRain12h >= 3.0) ? 5 : 0;
         int sight = d.visibility > 0 && d.visibility < 1000 ? 25 : d.visibility > 0 && d.visibility < 3000 ? 10 : 0;
@@ -121,7 +121,7 @@ public final class WeatherLogic {
 
     public static int scoreHour(WeatherData d, int i, CoursePreset.CourseType courseType) {
         double w = CoursePreset.effectiveWindKmh(d.hourWind[i], courseType);
-        double g = CoursePreset.effectiveWindKmh(d.hourGust[i], courseType);
+        double g = CoursePreset.effectiveGustKmh(d.hourGust[i], courseType);
         double t = d.hourTemp[i] == 0 && d.temperature != 0 ? d.temperature : d.hourTemp[i];
         int code = d.hourCode[i];
         Assessment a = assess(w, g, d.hourRain[i], t, code, false);
@@ -147,8 +147,8 @@ public final class WeatherLogic {
         double avgW = (CoursePreset.effectiveWindKmh(d.hourWind[bestIdx], courseType)
                 + CoursePreset.effectiveWindKmh(d.hourWind[bestIdx + 1], courseType)) / 2.0;
         double maxG = Math.max(
-                CoursePreset.effectiveWindKmh(d.hourGust[bestIdx], courseType),
-                CoursePreset.effectiveWindKmh(d.hourGust[bestIdx + 1], courseType));
+                CoursePreset.effectiveGustKmh(d.hourGust[bestIdx], courseType),
+                CoursePreset.effectiveGustKmh(d.hourGust[bestIdx + 1], courseType));
         int maxR = Math.max(d.hourRain[bestIdx], d.hourRain[bestIdx + 1]);
         double sumMm = d.hourRainMm[bestIdx] + d.hourRainMm[bestIdx + 1];
         return new PlayWindow(bestIdx, startH, endH, bestScore, avgW, maxG, maxR, sumMm);

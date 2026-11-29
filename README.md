@@ -25,3 +25,13 @@ Krav: **Java 17, Gradle 8.9, Android SDK 35**.
 
     cd discvejr_android
     gradle assembleDebug
+
+## Datakilde og prognosekvalitet (v3.1)
+
+- Vejret kommer fra **Open-Meteos API**, ikke en direkte satellit eller lokal vindmåler.
+- For danske koordinater bruges `models=dmi_seamless`: DMI HARMONIE AROME med ECMWF-fortsættelse efter ca. 2,5 døgn. Andre koordinater bruger `models=best_match`.
+- API'en anmodes eksplicit om `wind_speed_unit=ms`. Vind og vindstød omregnes kun én gang til km/t internt, da de eksisterende score- og kasterutiner arbejder i km/t. Skift mellem m/s og km/t i brugerfladen ændrer kun visningen.
+- Vindretning, middelvind og vindstød hentes både aktuelt og timevis. Modelvinden gælder **10 meter over jorden**.
+- Skøn for banetyper: åben (middelvind ×1,00 / vindstød ×1,00), blandet (×0,80 / ×0,92), skov (×0,58 / ×0,80). Faktorerne er **heuristikker, ikke lokale målinger**. Kast mellem træer, hullets retning og åbninger i læ kan afvige markant.
+- Lokal cache pr. koordinat i **20 minutter**, også ved app-/widget-skift. Ved netfejl kan en ældre prognose for **samme position** blive vist med aldersadvarsel; der vises aldrig vejr fra en anden valgt bane.
+- Open-Meteo kræver **ingen API-nøgle** til ikke-kommercielt brug. Kilde: [Open-Meteo](https://open-meteo.com/) (CC BY 4.0). De gældende grænser er under 10.000 kald/dag, 5.000/time og 600/minut. Ved kommerciel anvendelse kræves et betalt API-abonnement.

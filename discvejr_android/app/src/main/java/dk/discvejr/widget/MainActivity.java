@@ -111,7 +111,14 @@ public final class MainActivity extends Activity implements SensorEventListener 
         WeatherJobs.ensurePeriodic(this);
         selectTab(0);
         updateUi();
-        if (p.getString("weather", null) == null) {
+        boolean needsWeather = true;
+        try {
+            String stored = p.getString("weather", null);
+            needsWeather = stored == null
+                    || WeatherData.fromJson(stored).cacheVersion != ForecastRequest.CACHE_VERSION;
+        } catch (Exception ignored) {}
+        if (needsWeather) {
+            p.edit().remove("weather").apply();
             WeatherJobs.refresh(this);
         }
     }
@@ -473,6 +480,9 @@ public final class MainActivity extends Activity implements SensorEventListener 
 
         try {
             WeatherData d = WeatherData.fromJson(cached);
+            if (d.cacheVersion != ForecastRequest.CACHE_VERSION) {
+                throw new IllegalStateException("Gammel prognoseformat");
+            }
             currentData = d;
             long nowMs = System.currentTimeMillis();
             WeatherLogic.Assessment a = WeatherLogic.assess(d, courseType);
@@ -492,7 +502,7 @@ public final class MainActivity extends Activity implements SensorEventListener 
             set(R.id.updated_at, Instant.ofEpochMilli(d.fetchedAt)
                     .atZone(ZoneId.of("Europe/Copenhagen"))
                     .format(DateTimeFormatter.ofPattern("HH:mm", DA))
-                    + (stale ? " · gammel" : ""));
+                    + " · " + d.modelSource + (stale ? " · gammel" : ""));
 
             WeatherLogic.PlayWindow best = WeatherLogic.findBestWindow(d, courseType);
             set(R.id.best_window_text, best.summary(useMs));
@@ -500,23 +510,24 @@ public final class MainActivity extends Activity implements SensorEventListener 
             set(R.id.light_advice, WeatherLogic.lightAdvice(d, nowMs));
 
             double effWind = CoursePreset.effectiveWindKmh(d.wind, courseType);
-            double effGust = CoursePreset.effectiveWindKmh(d.gust, courseType);
+            double effGust = CoursePreset.effectiveGustKmh(d.gust, courseType);
             String shelterNote = courseType == CoursePreset.CourseType.OPEN ? ""
                     : " (åben: " + CoursePreset.formatWind(d.wind, useMs) + ")";
             String gustShelter = courseType == CoursePreset.CourseType.OPEN ? ""
                     : " (åben: " + CoursePreset.formatWind(d.gust, useMs) + ")";
 
             set(R.id.wind_source, String.format(DA,
-                    "Vind FRA %s (%.0f°)  →  mod %s  ·  %s (stød %s)",
+                    "MODEL 10 M · FRA %s (%.0f°)  →  mod %s  ·  %s (stød %s)",
                     WindAnalysis.direction(d.windDirection), d.windDirection,
                     WindAnalysis.direction(d.windDirection + 180),
                     CoursePreset.formatWind(effWind, useMs),
                     CoursePreset.formatWind(effGust, useMs)));
 
-            set(R.id.data_wind, "Effektiv vind (" + courseType.label + "): "
+            set(R.id.data_wind, "Modelvind 10 m · baneskøn (" + courseType.label + "): "
                     + CoursePreset.formatWind(effWind, useMs) + shelterNote);
-            set(R.id.data_gust, "Vindstød (" + courseType.label + "): "
-                    + CoursePreset.formatWind(effGust, useMs) + gustShelter);
+            set(R.id.data_gust, "Modelvindstød 10 m · baneskøn (" + courseType.label + "): "
+                    + CoursePreset.formatWind(effGust, useMs) + gustShelter
+                    + " · Varierende læ og vindstød måles ikke på banen.");
             set(R.id.data_temperature, String.format(DA,
                     "Temperatur: %.1f°C  ·  føles som %.1f°C", d.temperature, d.apparent));
             set(R.id.data_rain, String.format(DA,
@@ -541,7 +552,7 @@ public final class MainActivity extends Activity implements SensorEventListener 
                 if (i > 0) hours.append("\n");
                 int hScore = WeatherLogic.scoreHour(d, i, courseType);
                 double hw = CoursePreset.effectiveWindKmh(d.hourWind[i], courseType);
-                double hg = CoursePreset.effectiveWindKmh(d.hourGust[i], courseType);
+                double hg = CoursePreset.effectiveGustKmh(d.hourGust[i], courseType);
                 String marker = (i == best.startIndex || i == best.startIndex + 1) ? "★ " : "   ";
                 hours.append(String.format(DA,
                         "%sKl. %s   %2d/100   %s (stød %s)   Regn %d%%",
@@ -549,6 +560,7 @@ public final class MainActivity extends Activity implements SensorEventListener 
                         CoursePreset.formatWind(hw, useMs),
                         CoursePreset.formatWindShort(hg, useMs),
                         d.hourRain[i]));
+                hours.append(" · fra " + WindAnalysis.direction(d.hourDirection[i]));
                 if (d.hourRainMm[i] >= 0.1) {
                     hours.append(String.format(DA, " · %.1fmm", d.hourRainMm[i]));
                 }
@@ -589,13 +601,14 @@ public final class MainActivity extends Activity implements SensorEventListener 
         } else {
             double effWind = CoursePreset.effectiveWindKmh(currentData.wind, courseType);
             r = WindAnalysis.analyze(currentData.windDirection, effWind, heading, throwStyle);
-            set(R.id.relative_wind, r.label + "  (" + courseType.label + ")");
+            set(R.id.relative_wind, r.label + "  (" + courseType.label + " · modelskøn)");
             String length = CoursePreset.formatWind(Math.abs(r.headwind), useMs);
             String cross = CoursePreset.formatWind(Math.abs(r.crossFromRight), useMs);
             set(R.id.wind_components,
                     (r.headwind >= 0 ? "Modvind: " : "Medvind: ") + length
                             + "   ·   Sidevind fra " + (r.crossFromRight >= 0 ? "højre: " : "venstre: ") + cross);
-            set(R.id.throw_tip, r.guidance);
+            set(R.id.throw_tip, r.guidance
+                    + "\nBeregnet fra modelvind i 10 m højde. Vind mellem træer og læhegn kan afvige.");
             set(R.id.style_hint, r.styleHint);
             set(R.id.putt_advice, r.puttAdvice);
         }
@@ -607,6 +620,14 @@ public final class MainActivity extends Activity implements SensorEventListener 
         LinearLayout container = findViewById(R.id.disc_recommendations);
         if (container == null) return;
         container.removeAllViews();
+        if (currentData != null) {
+            TextView note = new TextView(this);
+            note.setText("Discvalg er estimater fra 10 m modelvind, modelvindstød og banetype. Test vinden ved tee.");
+            note.setTextColor(COLOR_MUTED);
+            note.setTextSize(12);
+            note.setPadding(0, 0, 0, dp(8));
+            container.addView(note);
+        }
 
         List<DiscAdvisor.Recommendation> recs = DiscAdvisor.recommend(
                 bag, activeDiscCategory, windResult, currentData, courseType,

@@ -21,14 +21,7 @@ public final class WeatherApi {
     private static final int CIVIL_TWILIGHT_MINUTES = 32;
 
     public static WeatherData load(double lat, double lon, String label) throws Exception {
-        String endpoint = String.format(Locale.US,
-                "https://api.open-meteo.com/v1/forecast?latitude=%.5f&longitude=%.5f" +
-                        "&current=temperature_2m,apparent_temperature,relative_humidity_2m,surface_pressure," +
-                        "cloud_cover,precipitation,wind_speed_10m,wind_direction_10m,wind_gusts_10m,weather_code" +
-                        "&hourly=precipitation_probability,precipitation,dew_point_2m,visibility,uv_index," +
-                        "wind_speed_10m,wind_gusts_10m,temperature_2m,weather_code" +
-                        "&daily=sunrise,sunset&past_hours=12&timezone=Europe%%2FCopenhagen&forecast_days=3",
-                lat, lon);
+        String endpoint = ForecastRequest.url(lat, lon);
         HttpURLConnection connection = (HttpURLConnection) new URL(endpoint).openConnection();
         connection.setRequestProperty("Accept", "application/json");
         connection.setRequestProperty("User-Agent", "DiscVejr-Android/3.0");
@@ -46,25 +39,30 @@ public final class WeatherApi {
                     if (buf.size() > 768000) throw new IllegalStateException("For stort vejrsvar");
                 }
             }
-            return parse(new JSONObject(buf.toString(StandardCharsets.UTF_8.name())), label);
+            return parse(new JSONObject(buf.toString(StandardCharsets.UTF_8.name())), label,
+                    ForecastRequest.sourceFor(lat, lon));
         } finally {
             connection.disconnect();
         }
     }
 
-    static WeatherData parse(JSONObject root, String label) throws Exception {
+    static WeatherData parse(JSONObject root, String label, String source) throws Exception {
+        requireWindUnits(root.getJSONObject("current_units"));
+        requireWindUnits(root.getJSONObject("hourly_units"));
         JSONObject current = root.getJSONObject("current");
         JSONObject hourly = root.getJSONObject("hourly");
         JSONObject daily = root.getJSONObject("daily");
         WeatherData d = new WeatherData();
         d.temperature = current.getDouble("temperature_2m");
         d.apparent = current.getDouble("apparent_temperature");
-        d.wind = current.getDouble("wind_speed_10m");
-        d.gust = current.getDouble("wind_gusts_10m");
+        d.wind = ForecastRequest.toLegacyKmh(current.getDouble("wind_speed_10m"));
+        d.gust = ForecastRequest.toLegacyKmh(current.getDouble("wind_gusts_10m"));
         d.windDirection = current.getDouble("wind_direction_10m");
         d.weatherCode = current.getInt("weather_code");
         d.fetchedAt = System.currentTimeMillis();
         d.locationLabel = label;
+        d.modelSource = source;
+        d.cacheVersion = ForecastRequest.CACHE_VERSION;
         d.humidity = current.optDouble("relative_humidity_2m", 0);
         d.pressure = current.optDouble("surface_pressure", 0);
         d.cloud = current.optDouble("cloud_cover", 0);
@@ -91,6 +89,7 @@ public final class WeatherApi {
         JSONArray uv = hourly.optJSONArray("uv_index");
         JSONArray wind = hourly.optJSONArray("wind_speed_10m");
         JSONArray gust = hourly.optJSONArray("wind_gusts_10m");
+        JSONArray hourlyDirection = hourly.optJSONArray("wind_direction_10m");
         JSONArray temp = hourly.optJSONArray("temperature_2m");
         JSONArray code = hourly.optJSONArray("weather_code");
 
@@ -111,8 +110,12 @@ public final class WeatherApi {
             d.hourLabels[i] = LocalDateTime.parse(times.getString(index)).format(hhFmt);
             d.hourRain[i] = Math.max(0, Math.min(100, rain.optInt(index, 0)));
             d.hourRainMm[i] = amount == null ? 0 : Math.max(0, amount.optDouble(index, 0));
-            d.hourWind[i] = wind == null ? d.wind : wind.optDouble(index, d.wind);
-            d.hourGust[i] = gust == null ? d.gust : gust.optDouble(index, d.gust);
+            d.hourWind[i] = wind == null ? d.wind
+                    : ForecastRequest.toLegacyKmh(wind.getDouble(index));
+            d.hourGust[i] = gust == null ? d.gust
+                    : ForecastRequest.toLegacyKmh(gust.getDouble(index));
+            d.hourDirection[i] = hourlyDirection == null ? d.windDirection
+                    : hourlyDirection.optDouble(index, d.windDirection);
             d.hourTemp[i] = temp == null ? d.temperature : temp.optDouble(index, d.temperature);
             d.hourCode[i] = code == null ? d.weatherCode : code.optInt(index, d.weatherCode);
             if (i < 3) {
@@ -150,4 +153,11 @@ public final class WeatherApi {
         d.dark = now.isBefore(sunrise) || !now.isBefore(lastLight);
         return d;
     }
+    private static void requireWindUnits(JSONObject units) throws Exception {
+        if (!"m/s".equals(units.optString("wind_speed_10m"))
+                || !"m/s".equals(units.optString("wind_gusts_10m"))) {
+            throw new IllegalStateException("Open-Meteo leverede ikke vind i m/s");
+        }
+    }
+
 }

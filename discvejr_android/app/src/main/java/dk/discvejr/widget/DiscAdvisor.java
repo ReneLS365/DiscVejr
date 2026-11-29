@@ -45,7 +45,7 @@ public final class DiscAdvisor {
         double effWindMs = weather == null ? Math.hypot(headMs, crossMs)
                 : CoursePreset.toMs(CoursePreset.effectiveWindKmh(weather.wind, courseType));
         double effGustMs = weather == null ? effWindMs
-                : CoursePreset.toMs(CoursePreset.effectiveWindKmh(weather.gust, courseType));
+                : CoursePreset.toMs(CoursePreset.effectiveGustKmh(weather.gust, courseType));
         boolean wet = weather != null && WeatherLogic.isWetConditions(weather);
         boolean cold = weather != null && weather.temperature < 5.0;
         double density = weather == null ? 1.225
