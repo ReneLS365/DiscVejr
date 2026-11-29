@@ -1,15 +1,45 @@
 plugins { id 'com.android.application' }
 
+// Never check a private app-signing key into this public repository.
+def stableKeystore = System.getenv('DISCV_KEYSTORE_PATH')
+def stablePassword = System.getenv('DISCV_SIGNING_PASSWORD')
+def stableSigningReady = stableKeystore && stablePassword
+
 android {
     namespace 'dk.discvejr.widget'
     compileSdk 35
+
     defaultConfig {
         applicationId 'dk.discvejr.widget'
         minSdk 26
         targetSdk 35
-        versionCode 4
-        versionName '3.1.0'
+        versionCode 5
+        versionName '3.2.0'
     }
+
+    signingConfigs {
+        stable {
+            if (stableSigningReady) {
+                storeFile file(stableKeystore)
+                storePassword stablePassword
+                keyAlias 'discvejr-update'
+                keyPassword stablePassword
+                enableV1Signing true
+                enableV2Signing true
+                enableV3Signing true
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            if (stableSigningReady) {
+                signingConfig signingConfigs.stable
+            }
+            minifyEnabled false
+        }
+    }
+
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_17
         targetCompatibility JavaVersion.VERSION_17

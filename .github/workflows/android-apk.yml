@@ -55,14 +55,59 @@ jobs:
             discvejr_android/tests/WeatherLogicTest.java
           java -cp /tmp/discvejr-tests dk.discvejr.widget.WeatherLogicTest
 
-      - name: Byg APK
+      # Keystore is private. GitHub only receives its encrypted repository-secret copy.
+      - name: Kontroller vedvarende signering
+        id: signing
+        if: github.event_name != 'pull_request'
+        shell: bash
+        env:
+          KEYSTORE_BASE64: ${{ secrets.DISCV_KEYSTORE_BASE64 }}
+          SIGNING_PASSWORD: ${{ secrets.DISCV_SIGNING_PASSWORD }}
+        run: |
+          if [ -z "$KEYSTORE_BASE64" ] || [ -z "$SIGNING_PASSWORD" ]; then
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            echo "::warning::Ingen signeringsnøgle i GitHub Secrets. Kun test-APK bygges. Den kan IKKE bruges til stabile opdateringer."
+          else
+            printf '%s' "$KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/discvejr-signing.jks"
+            chmod 600 "$RUNNER_TEMP/discvejr-signing.jks"
+            keytool -list -keystore "$RUNNER_TEMP/discvejr-signing.jks" \
+              -storepass "$SIGNING_PASSWORD" -alias discvejr-update >/dev/null
+            echo "DISCV_KEYSTORE_PATH=$RUNNER_TEMP/discvejr-signing.jks" >> "$GITHUB_ENV"
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Byg test-APK
         working-directory: discvejr_android
         run: gradle --no-daemon assembleDebug
 
-      - name: Udgiv installerbar APK
+      - name: Offentliggør test-APK (kan ikke opdatere tidligere debug-builds)
         uses: actions/upload-artifact@v4
         with:
-          name: DiscVejr-Android-APK
+          name: DiscVejr-DEBUG-IKKE-OPDATERBAR
           path: discvejr_android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Byg APK med PERMANENT signatur
+        if: steps.signing.outputs.ready == 'true'
+        working-directory: discvejr_android
+        env:
+          DISCV_SIGNING_PASSWORD: ${{ secrets.DISCV_SIGNING_PASSWORD }}
+        run: gradle --no-daemon assembleRelease
+
+      - name: Kontrollér signering af release APK
+        if: steps.signing.outputs.ready == 'true'
+        shell: bash
+        run: |
+          APK="discvejr_android/app/build/outputs/apk/release/app-release.apk"
+          test -s "$APK"
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose --print-certs "$APK"
+
+      - name: Udgiv fremtidssikret installerbar APK
+        if: steps.signing.outputs.ready == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: DiscVejr-STABIL-APK
+          path: discvejr_android/app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
           retention-days: 90
