@@ -1,0 +1,72 @@
+name: Importér DiscVejr 3.0 fra uploadet ZIP
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/import-discvejr-3.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Hent repository
+        uses: actions/checkout@v4
+
+      - name: Kontroller arkiv og læg kildekode i rigtige mapper
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from zipfile import ZipFile
+          from pathlib import Path, PurePosixPath
+          import stat
+          archive = Path("DiscVejr-main3.0.zip")
+          assert archive.is_file(), "DiscVejr ZIP mangler"
+          with ZipFile(archive) as z:
+              assert z.testzip() is None, "ZIP-fil er korrupt"
+              members = [i for i in z.infolist() if not i.is_dir()]
+              assert len(members) >= 35, "Uventet få filer i ZIP"
+              imported = []
+              for item in members:
+                  name = item.filename
+                  assert name.startswith("DiscVejr-main/"), f"Uventet rodmappe: {name}"
+                  relative = name[len("DiscVejr-main/"):]
+                  path = PurePosixPath(relative)
+                  assert relative and not path.is_absolute() and ".." not in path.parts, f"Ugyldig sti: {name}"
+                  assert not stat.S_ISLNK(item.external_attr >> 16), f"Symbolsk link i ZIP: {name}"
+                  allowed = (
+                      relative.startswith("discvejr_android/")
+                      or relative in {
+                          ".gitignore", "README.md",
+                          ".github/workflows/android-apk.yml",
+                          ".github/workflows/source-export.yml"
+                      }
+                  )
+                  assert allowed, f"Uventet fil i ZIP: {name}"
+                  dest = Path(*path.parts)
+                  dest.parent.mkdir(parents=True, exist_ok=True)
+                  dest.write_bytes(z.read(item))
+                  imported.append(relative)
+          for required in ("README.md", "discvejr_android/app/build.gradle",
+                           "discvejr_android/app/src/main/java/dk/discvejr/widget/MainActivity.java",
+                           "discvejr_android/tests/WeatherLogicTest.java",
+                           ".github/workflows/android-apk.yml"):
+              assert required in imported, f"Påkrævet kildefil mangler: {required}"
+          assert "versionName '3.0.0'" in Path("discvejr_android/app/build.gradle").read_text()
+          print(f"Importerede {len(imported)} kildefiler fra DiscVejr 3.0")
+          PY
+
+      - name: Commit DiscVejr 3.0 og ryd ZIP samt importworkflow op
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .gitignore README.md discvejr_android .github/workflows/android-apk.yml .github/workflows/source-export.yml
+          git rm -- DiscVejr-main3.0.zip .github/workflows/import-discvejr-3.yml
+          git diff --cached --check
+          git commit -m "feat: unpack DiscVejr 3.0 as editable Android project and remove ZIP"
+          git push origin HEAD:main
