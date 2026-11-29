@@ -4,7 +4,7 @@
 Den gamle `assembleDebug`-APK er signeret med en midlertidig nøgle fra GitHub Actions. Hver build-server laver sin egen debug-nøgle; Android afviser derfor opdateringen med en anden nøgle.
 
 ## Den rigtige løsning
-- Projektet beholder package ID `dk.discvejr.widget`.
+- Den stabile udgave bruger package ID `dk.discvejr.stable`, så den gamle debug-app kan blive liggende, indtil dine discs er flyttet. Alle kommende stabile udgaver skal beholde dette app-id.
 - Versionen starter på `3.2.0` / `versionCode 5`.
 - Android-buildet har nu en rigtig `release`-signeringskonfiguration.
 - GitHub Actions læser **kun** den krypterede private nøgle fra Secrets.

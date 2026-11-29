@@ -8,7 +8,7 @@ Selvstændig Android-app med **startskærmswidget** og **live discgolf-caddie** 
 
 For at aktivere opdaterbare release-APK'er, følg [Signering og opdatering](SIGNERING_OG_OPDATERING.md). Den private nøgle skal ligge i GitHub Actions **Secrets**, aldrig i kildekoden.
 
-Den nye nøgle kan ikke opdatere en allerede installeret gammel debug-APK. Tag backup af dine data, før du eventuelt afinstallerer den gamle version. Android og Google Play Protect kan stadig afvise installation uden for appbutikken.
+**DiscVejr Stabil installeres ved siden af den gamle debug-app** og bevarer dermed dine eksisterende discs i den gamle app. Data flyttes ikke automatisk. Fremtidige stabile builds opdaterer den nye stabile app med samme signeringsnøgle. Android og Google Play Protect kan stadig afvise installation uden for appbutikken.
 
 ## Download og installation
 
