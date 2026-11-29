@@ -45,6 +45,7 @@ jobs:
           mkdir -p /tmp/discvejr-tests
           javac -cp "$ANDROID_HOME/platforms/android-35/android.jar" -d /tmp/discvejr-tests \
             discvejr_android/app/src/main/java/dk/discvejr/widget/CoursePreset.java \
+            discvejr_android/app/src/main/java/dk/discvejr/widget/ForecastRequest.java \
             discvejr_android/app/src/main/java/dk/discvejr/widget/WindAnalysis.java \
             discvejr_android/app/src/main/java/dk/discvejr/widget/WeatherData.java \
             discvejr_android/app/src/main/java/dk/discvejr/widget/WeatherLogic.java \
