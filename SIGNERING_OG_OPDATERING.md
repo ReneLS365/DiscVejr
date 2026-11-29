@@ -33,7 +33,7 @@ Scriptet installerer GitHub CLI, beder om login og gemmer nøglen i GitHub Secre
 Når det grønne build er færdigt, hent artifact **DiscVejr-STABIL-APK**. Udpak og installer `app-release.apk`.
 
 ## Overgang fra tidligere debug-installation
-Den gamle app er signeret med en anden nøgle, så du skal tage backup af dine discs og indstillinger **inden** du afinstallerer den. Hvis debug-versionen tillader `run-as`, kan backup af eksisterende indstillinger gøres via ADB i Termux:
+Den gamle app har sin egen installation og bevarer sine discs og indstillinger. **Du behøver ikke at afinstallere den**, fordi den stabile app har et separat app-id. Hvis du senere ønsker at flytte disc-data, kan en rå sikkerhedskopi eventuelt tages via ADB og Termux, mens den gamle debug-app stadig er installeret:
 
 ```bash
 adb shell run-as dk.discvejr.widget cat shared_prefs/disc_weather.xml > DiscVejr-disc-backup.xml
@@ -41,7 +41,7 @@ adb shell run-as dk.discvejr.widget cat shared_prefs/disc_weather.xml > DiscVejr
 
 Kontrollér at filen ikke er tom og indeholder dine disc-data. Gem den privat. Backupfilerne indeholder eventuelt GPS-koordinater, hvis du har brugt Min position. Det er en rå XML-backup, og gendannelse er ikke automatisk.
 
-Den første stabile installering kan kræve afinstallering af den gamle debug-app. Fremtidige stabile builds opdateres normalt oven på den installerede app, forudsat **samme nøgle, app-id og højere versionCode**.
+Installér den nye **DiscVejr Stabil** ved siden af den gamle **DiscVejr**. Test den grundigt og flyt eventuelle personlige disc-ændringer, før du overhovedet overvejer at slette den gamle. Fremtidige stabile builds kan opdatere **DiscVejr Stabil** ovenpå, forudsat samme nøgle, app-id og højere `versionCode`.
 
 ## Appbeskyttelse
 Google Play Protect / Samsung sikkerhedskontrol kan fortsat afvise APK-installationer uden for Play Butik. En korrekt signatur løser mismatch ved opdatering, men er ikke det samme som godkendelse af en ekstern APK. Slå ikke sikkerhedsindstillinger fra ukritisk.
