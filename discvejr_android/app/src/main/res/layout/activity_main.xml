@@ -1,194 +1,1019 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="match_parent" android:layout_height="match_parent"
-    android:background="#101714" android:fillViewport="true">
-    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:orientation="vertical" android:padding="20dp">
-        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:text="◉  DISCVEJR  /  2.0" android:textColor="#B2F26A"
-            android:textSize="13sp" android:textStyle="bold" android:letterSpacing="0.12"/>
-        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:layout_marginTop="10dp" android:text="Vejret. Kastet. Kontrollen."
-            android:textColor="#FFFFFF" android:textSize="27sp" android:textStyle="bold"/>
-        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:layout_marginTop="5dp" android:text="Vind fra og vind imod dit kast, uden gæt om hulretning."
-            android:textColor="#AABFB2" android:textSize="13sp"/>
-        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:layout_marginTop="20dp" android:orientation="vertical"
-            android:background="@drawable/bg_widget" android:padding="18dp">
-            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-                android:orientation="horizontal">
-                <TextView android:id="@+id/current_place" android:layout_width="0dp"
-                    android:layout_height="wrap_content" android:layout_weight="1"
-                    android:text="Kvaglund, Esbjerg" android:textColor="#D9E8DF" android:textSize="13sp"/>
-                <TextView android:id="@+id/updated_at" android:layout_width="wrap_content"
-                    android:layout_height="wrap_content" android:text="Afventer data"
-                    android:textColor="#8EA89A" android:textSize="11sp"/>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#101714"
+    android:orientation="vertical">
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <!-- FANE 1: VEJR -->
+        <ScrollView
+            android:id="@+id/panel_vejr"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:fillViewport="true">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="18dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:letterSpacing="0.12"
+                    android:text="◉  DISCVEJR  /  3.0"
+                    android:textColor="#B2F26A"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+
+                <HorizontalScrollView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:scrollbars="none">
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:id="@+id/preset_kvaglund"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginEnd="6dp"
+                            android:background="@drawable/bg_chip"
+                            android:paddingHorizontal="12dp"
+                            android:paddingVertical="8dp"
+                            android:text="Kvaglund"
+                            android:textColor="#DCE8E0"
+                            android:textSize="12sp" />
+
+                        <TextView
+                            android:id="@+id/preset_noerreskoven"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginEnd="6dp"
+                            android:background="@drawable/bg_chip"
+                            android:paddingHorizontal="12dp"
+                            android:paddingVertical="8dp"
+                            android:text="Nørreskoven"
+                            android:textColor="#DCE8E0"
+                            android:textSize="12sp" />
+
+                        <TextView
+                            android:id="@+id/preset_bramming"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginEnd="6dp"
+                            android:background="@drawable/bg_chip"
+                            android:paddingHorizontal="12dp"
+                            android:paddingVertical="8dp"
+                            android:text="Bramming"
+                            android:textColor="#DCE8E0"
+                            android:textSize="12sp" />
+
+                        <TextView
+                            android:id="@+id/preset_naesbjerg"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginEnd="6dp"
+                            android:background="@drawable/bg_chip"
+                            android:paddingHorizontal="12dp"
+                            android:paddingVertical="8dp"
+                            android:text="Næsbjerg"
+                            android:textColor="#DCE8E0"
+                            android:textSize="12sp" />
+
+                        <TextView
+                            android:id="@+id/preset_gps"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:background="@drawable/bg_chip"
+                            android:paddingHorizontal="12dp"
+                            android:paddingVertical="8dp"
+                            android:text="Min GPS"
+                            android:textColor="#DCE8E0"
+                            android:textSize="12sp" />
+                    </LinearLayout>
+                </HorizontalScrollView>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/type_open"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="6dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_chip"
+                        android:gravity="center"
+                        android:paddingVertical="7dp"
+                        android:text="Åben (100%)"
+                        android:textColor="#DCE8E0"
+                        android:textSize="12sp" />
+
+                    <TextView
+                        android:id="@+id/type_mixed"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="6dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_chip"
+                        android:gravity="center"
+                        android:paddingVertical="7dp"
+                        android:text="Blandet (80%)"
+                        android:textColor="#DCE8E0"
+                        android:textSize="12sp" />
+
+                    <TextView
+                        android:id="@+id/type_wooded"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_chip"
+                        android:gravity="center"
+                        android:paddingVertical="7dp"
+                        android:text="Skov (58%)"
+                        android:textColor="#DCE8E0"
+                        android:textSize="12sp" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:background="@drawable/bg_widget"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:id="@+id/current_place"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="Kvaglund, Esbjerg"
+                            android:textColor="#D9E8DF"
+                            android:textSize="13sp" />
+
+                        <TextView
+                            android:id="@+id/updated_at"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Afventer data"
+                            android:textColor="#8EA89A"
+                            android:textSize="11sp" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/hero_status"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:text="HENTER VEJRET"
+                        android:textColor="#B2F26A"
+                        android:textSize="23sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/hero_index"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="-- / 100"
+                        android:textColor="#FFFFFF"
+                        android:textSize="42sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/hero_sub"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:lineSpacingExtra="3dp"
+                        android:text="Venter på vejrdata"
+                        android:textColor="#B6C7BC"
+                        android:textSize="13sp" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="14dp"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:id="@+id/drive_score"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:background="@drawable/bg_metric"
+                            android:gravity="center"
+                            android:lineSpacingExtra="3dp"
+                            android:padding="8dp"
+                            android:text="DRIVE\n-- /100"
+                            android:textColor="#FFFFFF"
+                            android:textSize="12sp" />
+
+                        <View
+                            android:layout_width="6dp"
+                            android:layout_height="1dp" />
+
+                        <TextView
+                            android:id="@+id/approach_score"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:background="@drawable/bg_metric"
+                            android:gravity="center"
+                            android:lineSpacingExtra="3dp"
+                            android:padding="8dp"
+                            android:text="APPROACH\n-- /100"
+                            android:textColor="#FFFFFF"
+                            android:textSize="12sp" />
+
+                        <View
+                            android:layout_width="6dp"
+                            android:layout_height="1dp" />
+
+                        <TextView
+                            android:id="@+id/putting_score"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:background="@drawable/bg_metric"
+                            android:gravity="center"
+                            android:lineSpacingExtra="3dp"
+                            android:padding="8dp"
+                            android:text="PUTTING\n-- /100"
+                            android:textColor="#FFFFFF"
+                            android:textSize="12sp" />
+                    </LinearLayout>
+
+                    <Button
+                        android:id="@+id/go_course_button"
+                        android:layout_width="match_parent"
+                        android:layout_height="44dp"
+                        android:layout_marginTop="12dp"
+                        android:background="@drawable/bg_chip_active"
+                        android:text="Gå til På banen (Live kompas &amp; Disc-valg) →"
+                        android:textAllCaps="false"
+                        android:textColor="#101714"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:background="@drawable/bg_card_accent"
+                    android:orientation="vertical"
+                    android:padding="14dp">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="★  BEDSTE 2-TIMERS SPILLEVINDUE (NÆSTE 12T)"
+                        android:textColor="#B2F26A"
+                        android:textSize="11sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/best_window_text"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="Beregner…"
+                        android:textColor="#FFFFFF"
+                        android:textSize="15sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/ground_advice"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:lineSpacingExtra="2dp"
+                        android:text="Underlag: afventer"
+                        android:textColor="#F8C673"
+                        android:textSize="13sp" />
+
+                    <TextView
+                        android:id="@+id/light_advice"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:lineSpacingExtra="2dp"
+                        android:text="Dagslys: afventer"
+                        android:textColor="#D7E5DC"
+                        android:textSize="13sp" />
+                </LinearLayout>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="18dp"
+                    android:layout_marginBottom="8dp"
+                    android:text="01  /  NÆSTE 12 TIMER (★ = BEDSTE VINDUE)"
+                    android:textColor="#B2F26A"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_widget"
+                    android:orientation="vertical"
+                    android:padding="14dp">
+
+                    <TextView
+                        android:id="@+id/hourly_forecast"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="monospace"
+                        android:lineSpacingExtra="6dp"
+                        android:text="Indlæser 12-timers prognose…"
+                        android:textColor="#E1EAE2"
+                        android:textSize="12sp" />
+                </LinearLayout>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="18dp"
+                    android:layout_marginBottom="8dp"
+                    android:text="02  /  DETALJEREDE FORHOLD"
+                    android:textColor="#B2F26A"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_widget"
+                    android:orientation="vertical"
+                    android:padding="14dp">
+
+                    <TextView
+                        android:id="@+id/data_wind"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:paddingBottom="8dp"
+                        android:text="Vind: --"
+                        android:textColor="#FFFFFF"
+                        android:textSize="14sp" />
+
+                    <TextView
+                        android:id="@+id/data_gust"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:paddingBottom="8dp"
+                        android:text="Vindstød: --"
+                        android:textColor="#FFFFFF"
+                        android:textSize="14sp" />
+
+                    <TextView
+                        android:id="@+id/data_temperature"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:paddingBottom="8dp"
+                        android:text="Temperatur: --"
+                        android:textColor="#FFFFFF"
+                        android:textSize="14sp" />
+
+                    <TextView
+                        android:id="@+id/data_rain"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:paddingBottom="8dp"
+                        android:text="Regn: --"
+                        android:textColor="#FFFFFF"
+                        android:textSize="14sp" />
+
+                    <TextView
+                        android:id="@+id/data_humidity"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:paddingBottom="8dp"
+                        android:text="Fugt og dugpunkt: --"
+                        android:textColor="#FFFFFF"
+                        android:textSize="14sp" />
+
+                    <TextView
+                        android:id="@+id/data_cloud"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:paddingBottom="8dp"
+                        android:text="Skydække og sigt: --"
+                        android:textColor="#FFFFFF"
+                        android:textSize="14sp" />
+
+                    <TextView
+                        android:id="@+id/data_density"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:paddingBottom="8dp"
+                        android:text="Lufttæthed: --"
+                        android:textColor="#FFFFFF"
+                        android:textSize="14sp" />
+
+                    <TextView
+                        android:id="@+id/data_sun"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Sol og sidste lys: --"
+                        android:textColor="#FFFFFF"
+                        android:textSize="14sp" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/unit_ms"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="6dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_chip_active"
+                        android:gravity="center"
+                        android:paddingVertical="10dp"
+                        android:text="Vind i m/s"
+                        android:textColor="#101714"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/unit_kmh"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_chip"
+                        android:gravity="center"
+                        android:paddingVertical="10dp"
+                        android:text="Vind i km/t"
+                        android:textColor="#DCE8E0"
+                        android:textSize="13sp" />
+                </LinearLayout>
+
+                <Button
+                    android:id="@+id/refresh_button"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:layout_marginTop="10dp"
+                    android:layout_marginBottom="16dp"
+                    android:background="@drawable/bg_chip_active"
+                    android:text="Opdater vejret nu"
+                    android:textAllCaps="false"
+                    android:textColor="#101714"
+                    android:textStyle="bold" />
             </LinearLayout>
-            <TextView android:id="@+id/hero_status" android:layout_width="match_parent"
-                android:layout_height="wrap_content" android:layout_marginTop="18dp"
-                android:text="HENTER VEJRET" android:textColor="#B2F26A"
-                android:textStyle="bold" android:textSize="24sp"/>
-            <TextView android:id="@+id/hero_index" android:layout_width="match_parent"
-                android:layout_height="wrap_content" android:layout_marginTop="2dp"
-                android:text="-- / 100" android:textColor="#FFFFFF"
-                android:textSize="44sp" android:textStyle="bold"/>
-            <TextView android:id="@+id/hero_sub" android:layout_width="match_parent"
-                android:layout_height="wrap_content" android:text="Venter på vejrdata"
-                android:textColor="#B6C7BC" android:textSize="13sp" android:lineSpacingExtra="3dp"/>
-            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-                android:layout_marginTop="16dp" android:orientation="horizontal">
-                <TextView android:id="@+id/drive_score" android:layout_width="0dp"
-                    android:layout_weight="1" android:layout_height="wrap_content"
-                    android:padding="8dp" android:gravity="center" android:background="@drawable/bg_metric"
-                    android:text="DRIVE\n-- /100" android:textColor="#FFFFFF"
-                    android:textSize="12sp" android:lineSpacingExtra="4dp"/>
-                <TextView android:layout_width="6dp" android:layout_height="1dp"/>
-                <TextView android:id="@+id/approach_score" android:layout_width="0dp"
-                    android:layout_weight="1" android:layout_height="wrap_content"
-                    android:padding="8dp" android:gravity="center" android:background="@drawable/bg_metric"
-                    android:text="APPROACH\n-- /100" android:textColor="#FFFFFF"
-                    android:textSize="12sp" android:lineSpacingExtra="4dp"/>
-                <TextView android:layout_width="6dp" android:layout_height="1dp"/>
-                <TextView android:id="@+id/putting_score" android:layout_width="0dp"
-                    android:layout_weight="1" android:layout_height="wrap_content"
-                    android:padding="8dp" android:gravity="center" android:background="@drawable/bg_metric"
-                    android:text="PUTTING\n-- /100" android:textColor="#FFFFFF"
-                    android:textSize="12sp" android:lineSpacingExtra="4dp"/>
+        </ScrollView>
+
+        <!-- FANE 2: PÅ BANEN -->
+        <ScrollView
+            android:id="@+id/panel_bane"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:fillViewport="true"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="18dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:letterSpacing="0.08"
+                    android:text="◉  PÅ BANEN  /  LIVE CADDIE"
+                    android:textColor="#B2F26A"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/style_rhbh"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="6dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_chip_active"
+                        android:gravity="center"
+                        android:paddingVertical="10dp"
+                        android:text="Baghånd (RHBH)"
+                        android:textColor="#101714"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/style_rhfh"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_chip"
+                        android:gravity="center"
+                        android:paddingVertical="10dp"
+                        android:text="Forhånd (RHFH)"
+                        android:textColor="#DCE8E0"
+                        android:textSize="13sp" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:background="@drawable/bg_widget"
+                    android:orientation="vertical"
+                    android:padding="14dp">
+
+                    <Button
+                        android:id="@+id/live_compass_button"
+                        android:layout_width="match_parent"
+                        android:layout_height="46dp"
+                        android:background="@drawable/bg_chip"
+                        android:text="PEG MOD KURVEN  (LIVE KOMPAS)"
+                        android:textAllCaps="false"
+                        android:textColor="#B2F26A"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+
+                    <dk.discvejr.widget.WindCompassView
+                        android:id="@+id/compass"
+                        android:layout_width="match_parent"
+                        android:layout_height="210dp"
+                        android:layout_marginTop="6dp"
+                        android:contentDescription="Kompas med vind fra og kast mod" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        android:text="● GUL = VIND FRA     ● GRØN = KAST MOD"
+                        android:textColor="#C5D5CA"
+                        android:textSize="11sp" />
+
+                    <TextView
+                        android:id="@+id/wind_source"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:gravity="center"
+                        android:text="Vindretning afventer"
+                        android:textColor="#F8C673"
+                        android:textSize="13sp" />
+
+                    <TextView
+                        android:id="@+id/bearing_label"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:text="KAST MOD N  /  0°"
+                        android:textColor="#B2F26A"
+                        android:textSize="15sp"
+                        android:textStyle="bold" />
+
+                    <SeekBar
+                        android:id="@+id/throw_seek"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:max="359"
+                        android:progressBackgroundTint="#34473C"
+                        android:progressTint="#B2F26A"
+                        android:thumbTint="#B2F26A" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+
+                        <Button
+                            android:id="@+id/bearing_left"
+                            android:layout_width="0dp"
+                            android:layout_height="40dp"
+                            android:layout_weight="1"
+                            android:backgroundTint="#2B3D32"
+                            android:text="↶ −45°"
+                            android:textAllCaps="false"
+                            android:textColor="#FFFFFF" />
+
+                        <View
+                            android:layout_width="8dp"
+                            android:layout_height="1dp" />
+
+                        <Button
+                            android:id="@+id/bearing_right"
+                            android:layout_width="0dp"
+                            android:layout_height="40dp"
+                            android:layout_weight="1"
+                            android:backgroundTint="#2B3D32"
+                            android:text="+45° ↷"
+                            android:textAllCaps="false"
+                            android:textColor="#FFFFFF" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/relative_wind"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:text="Venter på vindanalyse"
+                        android:textColor="#FFFFFF"
+                        android:textSize="18sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/wind_components"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="Mod-/medvind og sidevind"
+                        android:textColor="#DCE5DF"
+                        android:textSize="13sp" />
+
+                    <TextView
+                        android:id="@+id/throw_tip"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:lineSpacingExtra="3dp"
+                        android:text="Juster retningen efter kurven."
+                        android:textColor="#B8CCBE"
+                        android:textSize="13sp" />
+
+                    <TextView
+                        android:id="@+id/style_hint"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:background="@drawable/bg_metric"
+                        android:lineSpacingExtra="2dp"
+                        android:padding="10dp"
+                        android:text="Baghånd vs. Forhånd-hint"
+                        android:textColor="#F8C673"
+                        android:textSize="12sp" />
+
+                    <TextView
+                        android:id="@+id/putt_advice"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:background="@drawable/bg_metric"
+                        android:lineSpacingExtra="2dp"
+                        android:padding="10dp"
+                        android:text="Putt-råd"
+                        android:textColor="#DCE8E0"
+                        android:textSize="12sp" />
+                </LinearLayout>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:layout_marginBottom="8dp"
+                    android:text="FORSLAG FRA DIN TASKE TIL DETTE KAST"
+                    android:textColor="#B2F26A"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="10dp"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/cat_distance"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="4dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_chip"
+                        android:gravity="center"
+                        android:paddingVertical="8dp"
+                        android:text="Dist"
+                        android:textColor="#DCE8E0"
+                        android:textSize="12sp" />
+
+                    <TextView
+                        android:id="@+id/cat_fairway"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="4dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_chip_active"
+                        android:gravity="center"
+                        android:paddingVertical="8dp"
+                        android:text="Fairway"
+                        android:textColor="#101714"
+                        android:textSize="12sp" />
+
+                    <TextView
+                        android:id="@+id/cat_mid"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="4dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_chip"
+                        android:gravity="center"
+                        android:paddingVertical="8dp"
+                        android:text="Mid"
+                        android:textColor="#DCE8E0"
+                        android:textSize="12sp" />
+
+                    <TextView
+                        android:id="@+id/cat_putter"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="4dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_chip"
+                        android:gravity="center"
+                        android:paddingVertical="8dp"
+                        android:text="Putter"
+                        android:textColor="#DCE8E0"
+                        android:textSize="12sp" />
+
+                    <TextView
+                        android:id="@+id/cat_glow_toggle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/bg_chip"
+                        android:gravity="center"
+                        android:paddingHorizontal="10dp"
+                        android:paddingVertical="8dp"
+                        android:text="GLOW"
+                        android:textColor="#DCE8E0"
+                        android:textSize="11sp" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/disc_recommendations"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingBottom="16dp" />
             </LinearLayout>
-        </LinearLayout>
-        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:layout_marginTop="24dp" android:layout_marginBottom="10dp"
-            android:text="01  /  KASTKOMPAS" android:textColor="#B2F26A"
-            android:textStyle="bold" android:textSize="13sp" android:letterSpacing="0.08"/>
-        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:orientation="vertical" android:background="@drawable/bg_widget"
-            android:padding="15dp">
-            <dk.discvejr.widget.WindCompassView
-                android:id="@+id/compass" android:layout_width="match_parent"
-                android:layout_height="250dp" android:contentDescription="Kompas med vind fra og kast mod"/>
-            <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-                android:text="●  GUL = VIND FRA     ●  GRØN = KAST MOD"
-                android:gravity="center" android:textColor="#D1DDD4" android:textSize="11sp"/>
-            <TextView android:id="@+id/wind_source" android:layout_width="match_parent"
-                android:layout_height="wrap_content" android:layout_marginTop="16dp"
-                android:text="Vindretning afventer" android:textColor="#F8C673"
-                android:textSize="15sp" android:gravity="center"/>
-            <TextView android:id="@+id/bearing_label" android:layout_width="match_parent"
-                android:layout_height="wrap_content" android:layout_marginTop="16dp"
-                android:text="KAST MOD N  /  0°" android:textColor="#B2F26A"
-                android:textStyle="bold" android:textSize="17sp"/>
-            <SeekBar android:id="@+id/throw_seek" android:layout_width="match_parent"
-                android:layout_height="wrap_content" android:max="359"
-                android:progressTint="#B2F26A" android:thumbTint="#B2F26A"
-                android:progressBackgroundTint="#34473C"/>
-            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-                android:orientation="horizontal">
-                <Button android:id="@+id/bearing_left" android:layout_width="0dp"
-                    android:layout_weight="1" android:layout_height="48dp"
-                    android:text="↶  −45°" android:textAllCaps="false"
-                    android:backgroundTint="#32483A" android:textColor="#FFFFFF"/>
-                <TextView android:layout_width="8dp" android:layout_height="1dp"/>
-                <Button android:id="@+id/bearing_right" android:layout_width="0dp"
-                    android:layout_weight="1" android:layout_height="48dp"
-                    android:text="+45°  ↷" android:textAllCaps="false"
-                    android:backgroundTint="#32483A" android:textColor="#FFFFFF"/>
+        </ScrollView>
+
+        <!-- FANE 3: MIN TASKE -->
+        <ScrollView
+            android:id="@+id/panel_taske"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:fillViewport="true"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="18dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:letterSpacing="0.08"
+                    android:text="◉  MIN TASKE  /  DINE DISCS"
+                    android:textColor="#B2F26A"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/bag_summary"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:text="Indlæser din taske…"
+                    android:textColor="#B5C9BB"
+                    android:textSize="12sp" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:orientation="horizontal">
+
+                    <Button
+                        android:id="@+id/btn_pack_weather"
+                        android:layout_width="0dp"
+                        android:layout_height="42dp"
+                        android:layout_marginEnd="6dp"
+                        android:layout_weight="1.3"
+                        android:background="@drawable/bg_chip_active"
+                        android:text="Pak til i dag"
+                        android:textAllCaps="false"
+                        android:textColor="#101714"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
+
+                    <Button
+                        android:id="@+id/btn_glow_in_bag"
+                        android:layout_width="0dp"
+                        android:layout_height="42dp"
+                        android:layout_marginEnd="6dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_chip"
+                        android:text="Kun Glow"
+                        android:textAllCaps="false"
+                        android:textColor="#DCE8E0"
+                        android:textSize="12sp" />
+
+                    <Button
+                        android:id="@+id/btn_all_in_bag"
+                        android:layout_width="0dp"
+                        android:layout_height="42dp"
+                        android:layout_weight="0.9"
+                        android:background="@drawable/bg_chip"
+                        android:text="Alle"
+                        android:textAllCaps="false"
+                        android:textColor="#DCE8E0"
+                        android:textSize="12sp" />
+                </LinearLayout>
+
+                <Button
+                    android:id="@+id/btn_add_disc"
+                    android:layout_width="match_parent"
+                    android:layout_height="40dp"
+                    android:layout_marginTop="8dp"
+                    android:background="@drawable/bg_chip"
+                    android:text="+ Tilføj ny disc"
+                    android:textAllCaps="false"
+                    android:textColor="#B2F26A"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+
+                <HorizontalScrollView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:layout_marginBottom="10dp"
+                    android:scrollbars="none">
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:id="@+id/filter_all"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginEnd="6dp"
+                            android:background="@drawable/bg_chip_active"
+                            android:paddingHorizontal="12dp"
+                            android:paddingVertical="7dp"
+                            android:text="Alle"
+                            android:textColor="#101714"
+                            android:textSize="12sp" />
+
+                        <TextView
+                            android:id="@+id/filter_bag"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginEnd="6dp"
+                            android:background="@drawable/bg_chip"
+                            android:paddingHorizontal="12dp"
+                            android:paddingVertical="7dp"
+                            android:text="I tasken"
+                            android:textColor="#DCE8E0"
+                            android:textSize="12sp" />
+
+                        <TextView
+                            android:id="@+id/filter_glow"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginEnd="6dp"
+                            android:background="@drawable/bg_chip"
+                            android:paddingHorizontal="12dp"
+                            android:paddingVertical="7dp"
+                            android:text="Glow"
+                            android:textColor="#DCE8E0"
+                            android:textSize="12sp" />
+
+                        <TextView
+                            android:id="@+id/filter_putter"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginEnd="6dp"
+                            android:background="@drawable/bg_chip"
+                            android:paddingHorizontal="12dp"
+                            android:paddingVertical="7dp"
+                            android:text="Putter"
+                            android:textColor="#DCE8E0"
+                            android:textSize="12sp" />
+
+                        <TextView
+                            android:id="@+id/filter_mid"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginEnd="6dp"
+                            android:background="@drawable/bg_chip"
+                            android:paddingHorizontal="12dp"
+                            android:paddingVertical="7dp"
+                            android:text="Mid"
+                            android:textColor="#DCE8E0"
+                            android:textSize="12sp" />
+
+                        <TextView
+                            android:id="@+id/filter_fairway"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginEnd="6dp"
+                            android:background="@drawable/bg_chip"
+                            android:paddingHorizontal="12dp"
+                            android:paddingVertical="7dp"
+                            android:text="Fairway"
+                            android:textColor="#DCE8E0"
+                            android:textSize="12sp" />
+
+                        <TextView
+                            android:id="@+id/filter_distance"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:background="@drawable/bg_chip"
+                            android:paddingHorizontal="12dp"
+                            android:paddingVertical="7dp"
+                            android:text="Distance"
+                            android:textColor="#DCE8E0"
+                            android:textSize="12sp" />
+                    </LinearLayout>
+                </HorizontalScrollView>
+
+                <LinearLayout
+                    android:id="@+id/bag_list_container"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingBottom="16dp" />
             </LinearLayout>
-            <TextView android:id="@+id/relative_wind" android:layout_width="match_parent"
-                android:layout_height="wrap_content" android:layout_marginTop="14dp"
-                android:text="Venter på vindanalyse" android:textColor="#FFFFFF"
-                android:textStyle="bold" android:textSize="20sp"/>
-            <TextView android:id="@+id/wind_components" android:layout_width="match_parent"
-                android:layout_height="wrap_content" android:layout_marginTop="6dp"
-                android:text="Mod-/medvind og sidevind vises her"
-                android:textColor="#DCE5DF" android:textSize="13sp"/>
-            <TextView android:id="@+id/throw_tip" android:layout_width="match_parent"
-                android:layout_height="wrap_content" android:layout_marginTop="11dp"
-                android:text="Juster retningen efter den vej, discen kastes."
-                android:textColor="#B8CCBE" android:textSize="13sp" android:lineSpacingExtra="4dp"/>
-        </LinearLayout>
-        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:layout_marginTop="24dp" android:layout_marginBottom="10dp"
-            android:text="02  /  FORHOLD DER PÅVIRKER KASTET" android:textColor="#B2F26A"
-            android:textStyle="bold" android:textSize="13sp" android:letterSpacing="0.05"/>
-        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:orientation="vertical" android:background="@drawable/bg_widget"
-            android:padding="16dp">
-            <TextView android:id="@+id/data_wind" android:layout_width="match_parent"
-                android:layout_height="wrap_content" android:text="Vind: --" android:textColor="#FFFFFF"
-                android:textSize="15sp" android:paddingBottom="11dp"/>
-            <TextView android:id="@+id/data_gust" android:layout_width="match_parent"
-                android:layout_height="wrap_content" android:text="Vindstød: --"
-                android:textColor="#FFFFFF" android:textSize="15sp" android:paddingBottom="11dp"/>
-            <TextView android:id="@+id/data_temperature" android:layout_width="match_parent"
-                android:layout_height="wrap_content" android:text="Temperatur: --"
-                android:textColor="#FFFFFF" android:textSize="15sp" android:paddingBottom="11dp"/>
-            <TextView android:id="@+id/data_rain" android:layout_width="match_parent"
-                android:layout_height="wrap_content" android:text="Regnrisiko: --"
-                android:textColor="#FFFFFF" android:textSize="15sp" android:paddingBottom="11dp"/>
-            <TextView android:id="@+id/data_humidity" android:layout_width="match_parent"
-                android:layout_height="wrap_content" android:text="Luftfugtighed: --"
-                android:textColor="#FFFFFF" android:textSize="15sp" android:paddingBottom="11dp"/>
-            <TextView android:id="@+id/data_dew" android:layout_width="match_parent"
-                android:layout_height="wrap_content" android:text="Dugpunkt: --"
-                android:textColor="#FFFFFF" android:textSize="15sp" android:paddingBottom="11dp"/>
-            <TextView android:id="@+id/data_cloud" android:layout_width="match_parent"
-                android:layout_height="wrap_content" android:text="Skydække: --"
-                android:textColor="#FFFFFF" android:textSize="15sp" android:paddingBottom="11dp"/>
-            <TextView android:id="@+id/data_visibility" android:layout_width="match_parent"
-                android:layout_height="wrap_content" android:text="Sigtbarhed: --"
-                android:textColor="#FFFFFF" android:textSize="15sp" android:paddingBottom="11dp"/>
-            <TextView android:id="@+id/data_pressure" android:layout_width="match_parent"
-                android:layout_height="wrap_content" android:text="Lufttryk ved jord: --"
-                android:textColor="#FFFFFF" android:textSize="15sp" android:paddingBottom="11dp"/>
-            <TextView android:id="@+id/data_density" android:layout_width="match_parent"
-                android:layout_height="wrap_content" android:text="Lufttæthed, estimat: --"
-                android:textColor="#FFFFFF" android:textSize="15sp" android:paddingBottom="11dp"/>
-            <TextView android:id="@+id/data_uv" android:layout_width="match_parent"
-                android:layout_height="wrap_content" android:text="UV-indeks: --"
-                android:textColor="#FFFFFF" android:textSize="15sp" android:paddingBottom="11dp"/>
-            <TextView android:id="@+id/data_sun" android:layout_width="match_parent"
-                android:layout_height="wrap_content" android:text="Dagslys: --"
-                android:textColor="#FFFFFF" android:textSize="15sp"/>
-        </LinearLayout>
-        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:layout_marginTop="24dp" android:layout_marginBottom="10dp"
-            android:text="03  /  GREB OG NÆSTE TIMER" android:textColor="#B2F26A"
-            android:textStyle="bold" android:textSize="13sp"/>
-        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:orientation="vertical" android:background="@drawable/bg_widget"
-            android:padding="16dp">
-            <TextView android:id="@+id/grip_warning" android:layout_width="match_parent"
-                android:layout_height="wrap_content" android:text="Greb: afventer prognose"
-                android:textColor="#F8C673" android:textSize="14sp" android:lineSpacingExtra="3dp"/>
-            <TextView android:id="@+id/hourly_forecast" android:layout_width="match_parent"
-                android:layout_height="wrap_content" android:layout_marginTop="13dp"
-                android:text="Timeprognose indlæses" android:textColor="#E1EAE2"
-                android:textSize="14sp" android:lineSpacingExtra="7dp"/>
-            <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-                android:layout_marginTop="14dp"
-                android:text="Lufttæthed er et fysisk estimat ud fra tryk, temperatur og fugt. Discens konkrete flugt afhænger også af mold, plast, spin, hastighed, næsevinkel og udløsningsvinkel. Kompasset viser prognosevind ved 10 m, ikke vindmåling på tee."
-                android:textColor="#98AFA1" android:textSize="12sp" android:lineSpacingExtra="3dp"/>
-        </LinearLayout>
-        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:layout_marginTop="24dp" android:layout_marginBottom="10dp"
-            android:text="04  /  POSITION &amp; OPDATERING" android:textColor="#B2F26A"
-            android:textStyle="bold" android:textSize="13sp"/>
-        <Button android:id="@+id/kvaglund_button" android:layout_width="match_parent"
-            android:layout_height="wrap_content" android:text="Kvaglund, Esbjerg"
-            android:textAllCaps="false" android:backgroundTint="#31472F"
-            android:textColor="#FFFFFF"/>
-        <Button android:id="@+id/location_button" android:layout_width="match_parent"
-            android:layout_height="wrap_content" android:text="Brug telefonens position"
-            android:textAllCaps="false" android:backgroundTint="#31472F"
-            android:textColor="#FFFFFF"/>
-        <Button android:id="@+id/refresh_button" android:layout_width="match_parent"
-            android:layout_height="wrap_content" android:layout_marginTop="8dp"
-            android:text="Opdater vejret nu" android:textAllCaps="false"
-            android:backgroundTint="#B2F26A" android:textColor="#142017"/>
-        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:layout_marginTop="18dp" android:layout_marginBottom="22dp"
-            android:text="Vejrdata: Open-Meteo. Opdatering ca. hver halve time afhængigt af Android. Mod- og sidevind er matematiske komponenter ud fra valgt kastretning. Discgolf-scorer er vejledende, ikke en officiel sikkerhedsvurdering. Gå ikke på banen under torden."
-            android:textColor="#8CA899" android:textSize="12sp" android:lineSpacingExtra="4dp"/>
+        </ScrollView>
+    </FrameLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="#17211E"
+        android:orientation="horizontal"
+        android:padding="10dp">
+
+        <TextView
+            android:id="@+id/tab_vejr"
+            android:layout_width="0dp"
+            android:layout_height="44dp"
+            android:layout_marginEnd="6dp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_chip_active"
+            android:gravity="center"
+            android:text="VEJR"
+            android:textColor="#101714"
+            android:textSize="13sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tab_bane"
+            android:layout_width="0dp"
+            android:layout_height="44dp"
+            android:layout_marginEnd="6dp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_chip"
+            android:gravity="center"
+            android:text="PÅ BANEN"
+            android:textColor="#DCE8E0"
+            android:textSize="13sp" />
+
+        <TextView
+            android:id="@+id/tab_taske"
+            android:layout_width="0dp"
+            android:layout_height="44dp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_chip"
+            android:gravity="center"
+            android:text="MIN TASKE"
+            android:textColor="#DCE8E0"
+            android:textSize="13sp" />
     </LinearLayout>
-</ScrollView>
+</LinearLayout>

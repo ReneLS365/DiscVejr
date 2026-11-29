@@ -1,49 +1,27 @@
-# DiscVejr
+# DiscVejr 3.0
 
-Selvstændig Android-app med **ægte startskærmswidget** til discgolf-vejr i Kvaglund, Esbjerg. Projektet er adskilt fra Akkordklar.
+Selvstændig Android-app med **startskærmswidget** og **live discgolf-caddie** til Esbjerg-området og resten af Danmark.
 
 ## Download og installation
 
 **[Hent APK-bygninger på GitHub Actions](https://github.com/ReneLS365/DiscVejr/actions/workflows/android-apk.yml)**
 
 1. Åbn seneste gennemførte bygning med grønt flueben.
-2. Download `DiscVejr-Android-APK` under **Artifacts** (GitHub-login kan kræves).
+2. Download `DiscVejr-Android-APK` under **Artifacts**.
 3. Pak ZIP-arkivet ud på mobilen og åbn `app-debug.apk`.
-4. Hvis Android beder om det, tillad installation fra den app, du åbnede APK'en i.
-5. Åbn DiscVejr, vælg **Opdater vejret nu**, og placer widgetten: hold på startskærmen → **Widgets** → **DiscVejr** (4 × 3).
+4. Åbn DiscVejr, vælg **Opdater vejret nu**, og placer widgetten (4 × 3) på startskærmen.
 
-Ved fejl som `INSTALL_FAILED_VERIFICATION_FAILURE` er det Androids pakkeverifikation, der afviser installationen. Se telefonens sikkerhedsadvarsler og kontrollér eventuel Samsung Auto Blocker. En gyldig APK er ikke en garanti for, at Android tillader installation.
+## Funktioner i 3.0
 
-## Funktioner
-
-- Vindstyrke, vindretning og vindstød
-- Temperatur og føles-som-temperatur
-- Regnrisiko de næste 3 timer og solnedgang
-- Discgolf-score fra 0 til 100 med råd om vejrforholdene
-- Glow-/mørkeforhold og tordenadvarsler
-- Opdateringsknap og opdatering cirka hvert 30. minut, når Android tillader det
-- Kvaglund som standard, valgfrit telefonens omtrentlige position
+- **Vejr (før runden):** Vind i **m/s** (med km/t-skift), lokale bane-presets (*Kvaglund, Nørreskoven, Bramming, Næsbjerg, Min GPS*), banetype (*Åben / Blandet / Skov*), bedste 2-timers spillevindue ud af de næste 12 timer, vådt underlag via sidste 12 timers nedbør og nedtælling til sidste spilbare lys (borgerligt tusmørke).
+- **På banen (live caddie):** Live-kompas (*Peg mod kurven -> Lås*), 1-tryks skift mellem **Baghånd (RHBH)** og **Forhånd (RHFH)** med sidevinds- og putt-råd samt top 3 live disc-anbefalinger fra din egen taske.
+- **Min taske:** Komplet disc-samling med Glow- og kategori-filtre, smart *Pak til i dag*-knap samt redigering og tilføjelse af nye discs direkte i appen.
 
 Vejrdata leveres af [Open-Meteo](https://open-meteo.com/). Ingen API-nøgle, reklamer eller brugertracking.
 
-## Kildekode
-
-Alt ligger i `discvejr_android/`, klar til udvikling via GitHub, Codex eller Android Studio.
-
-- Android Java / native widget: `discvejr_android/app/src/main/`
-- Beregninger: `WeatherLogic.java`
-- Tests: `discvejr_android/tests/WeatherLogicTest.java`
-- CI og APK-build: `.github/workflows/android-apk.yml`
+## Kildekode og build
 
 Krav: **Java 17, Gradle 8.9, Android SDK 35**.
 
-Lokalt build fra repositoryets rod:
-
-```bash
-cd discvejr_android
-gradle assembleDebug
-```
-
-Dette er en debug-signeret testudgave. Fremtidige stabile udgivelser og opdateringer bør signeres med en vedvarende, privat release-nøgle, som aldrig lægges i et offentligt repository.
-
-Læs [Android-projektets dokumentation](discvejr_android/README.md) for flere detaljer.
+    cd discvejr_android
+    gradle assembleDebug
