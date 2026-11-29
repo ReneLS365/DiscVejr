@@ -1,17 +1,25 @@
-# DiscVejr 3.1
+# DiscVejr 3.2
 
 Selvstændig Android-app med **startskærmswidget** og **live discgolf-caddie** til Esbjerg-området og resten af Danmark.
+
+## Stabil installation og fremtidige opdateringer
+
+**Den nye stabile version 3.2.0 skal signeres med den samme permanente private nøgle hver gang.** Gamle GitHub-debug-APK'er kan ikke opdatere hinanden, fordi de blev signeret med skiftende debug-certifikater.
+
+For at aktivere opdaterbare release-APK'er, følg [Signering og opdatering](SIGNERING_OG_OPDATERING.md). Den private nøgle skal ligge i GitHub Actions **Secrets**, aldrig i kildekoden.
+
+Den nye nøgle kan ikke opdatere en allerede installeret gammel debug-APK. Tag backup af dine data, før du eventuelt afinstallerer den gamle version. Android og Google Play Protect kan stadig afvise installation uden for appbutikken.
 
 ## Download og installation
 
 **[Hent APK-bygninger på GitHub Actions](https://github.com/ReneLS365/DiscVejr/actions/workflows/android-apk.yml)**
 
 1. Åbn seneste gennemførte bygning med grønt flueben.
-2. Download `DiscVejr-Android-APK` under **Artifacts**.
-3. Pak ZIP-arkivet ud på mobilen og åbn `app-debug.apk`.
+2. Når signeringsnøglen er konfigureret, download **`DiscVejr-STABIL-APK`** under **Artifacts**.
+3. Pak ZIP-arkivet ud på mobilen og åbn **`app-release.apk`**. Brug ikke debug-APK'en til opdateringer.
 4. Åbn DiscVejr, vælg **Opdater vejret nu**, og placer widgetten (4 × 3) på startskærmen.
 
-## Funktioner i 3.1
+## Funktioner i 3.2
 
 - **Vejr (før runden):** Vind i **m/s** (med km/t-skift), lokale bane-presets (*Kvaglund, Nørreskoven, Bramming, Næsbjerg, Min GPS*), banetype (*Åben / Blandet / Skov*), bedste 2-timers spillevindue ud af de næste 12 timer, vådt underlag via sidste 12 timers nedbør og nedtælling til sidste spilbare lys (borgerligt tusmørke).
 - **På banen (live caddie):** Live-kompas (*Peg mod kurven -> Lås*), 1-tryks skift mellem **Baghånd (RHBH)** og **Forhånd (RHFH)** med sidevinds- og putt-råd samt top 3 live disc-anbefalinger fra din egen taske.

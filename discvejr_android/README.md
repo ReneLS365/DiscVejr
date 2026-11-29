@@ -1,4 +1,4 @@
-# DiscVejr 3.1 – Vejr, Live Kompas og Din Taske
+# DiscVejr 3.2 – Vejr, Live Kompas og Din Taske
 
 Native Android-app (Java 17, `minSdk=26`, `targetSdk=35`) med startskærmswidget og 3 bundfaner:
 
