@@ -1,0 +1,29 @@
+name: Eksporter DiscVejr kildekode
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/source-export.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  source:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Hent hele repository
+        uses: actions/checkout@v4
+      - name: Saml alle versionerede kildefiler til én ZIP
+        run: |
+          git archive --format=zip --output=DiscVejr-komplet-kildekode.zip HEAD
+          unzip -t DiscVejr-komplet-kildekode.zip
+      - name: Udgiv samlet kildekode
+        uses: actions/upload-artifact@v4
+        with:
+          name: DiscVejr-Kildekode
+          path: DiscVejr-komplet-kildekode.zip
+          if-no-files-found: error
+          retention-days: 30
